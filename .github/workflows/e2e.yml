@@ -3,7 +3,7 @@
 #
 # Strategy:
 #   - PR gate  : runs the "smoke" project (chromium only, fast)
-#   - main     : runs the full cross-browser suite
+#   - on demand: runs the full cross-browser suite (Run workflow)
 #
 # All AI backends are mocked by Playwright route interception —
 # NO real API keys are needed.
@@ -11,18 +11,25 @@
 name: E2E Tests
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      maximum:
+        description: Lancer la suite maximale (parcours navigateur et mesures longues)
+        type: boolean
+        default: true
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
   actions: read
 
 jobs:
   # ---------------------------------------------------------------------------
-  # 1. Smoke gate (PR + main) — blocks merge on failure
+  # 1. Smoke gate (PR) — blocks merge on failure
   #    Selection uses changed files, never PR titles or commit labels.
   # ---------------------------------------------------------------------------
   smoke:
@@ -77,12 +84,12 @@ jobs:
           retention-days: 7
 
   # ---------------------------------------------------------------------------
-  # 2. Full suite (main branch only) — cross-browser
+  # 2. Full suite (on demand) — cross-browser
   # ---------------------------------------------------------------------------
   full:
     name: Full suite (${{ matrix.browser }})
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: inputs.maximum
     strategy:
       fail-fast: false
       matrix:

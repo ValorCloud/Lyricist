@@ -1,5 +1,14 @@
 # Vérification proportionnée aux changements
 
+## Minimum par défaut, maximum à la demande (25 décembre 2026)
+
+Décision du propriétaire. Elle complète les règles ci-dessous et les remplace en cas d’écart.
+
+- **Minimum, automatique :** le lint, le typecheck, la construction, Vitest et le parcours essentiel sous Chromium.
+- **Maximum, à la demande :** le minimum, plus tous les parcours sous Chromium, Firefox et WebKit. Dans GitHub, ouvrir Actions → E2E Tests → Run workflow, choisir la branche et laisser « maximum » coché.
+
+Une vérification minimale ne vaut pas recette navigateur complète.
+
 Décision du propriétaire du 26 octobre 2026 : éviter les tests sans rapport avec un correctif, puis appliquer ce principe à tous les projets. La sélection porte sur le diff Git cumulé, jamais le titre, le label ou le numéro de patch. Le sélecteur est `.github/ci/impact.py`, ses régressions `.github/ci/test_impact.py`.
 
 ## Règles communes
