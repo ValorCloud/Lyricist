@@ -24,7 +24,7 @@ for (const scenario of [
     await zoom.hover();
     const zoomOptions = bar.locator('.vibe-status-zoom [data-choices]');
     await expect(zoomOptions).toBeVisible();
-    await expect(zoomOptions.locator('button')).toHaveText(['50%', '75%', '100%', '125%', '150%']);
+    await expect(zoomOptions.locator('button')).toHaveText(['50%', '75%', '90%', '100%', '110%', '125%', '150%']);
     const barPosition = await bar.boundingBox();
     await zoomOptions.getByRole('button', { name: '50%', exact: true }).click();
     await expect(workspace).toHaveCSS('zoom', '0.5');
