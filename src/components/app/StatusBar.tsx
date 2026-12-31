@@ -13,7 +13,7 @@ import { useOptionalLibraryContext } from '../../contexts/LibraryContext';
 import type { SaveStatus } from '../../hooks/useSessionAutoSave';
 import type { Translations } from '../../i18n/locales/types';
 import type { EditMode } from '../../types';
-import { mountFullscreen, nextZoom, statusZoomLevels, statusZoomPresets } from '../../vendor/valor-configuration/controls.mjs';
+import { mountFullscreen, nextZoom, statusZoomLevels } from '../../vendor/valor-configuration/controls.mjs';
 import { StatusChoice } from './StatusChoice';
 
 interface Props {
@@ -274,13 +274,13 @@ export function StatusBar({
         </Tooltip>
         <div className="vibe-status-zoom" role="group" aria-label={t.statusBar.zoom}>
           <button type="button" className="lcars-meta-btn" aria-label={t.statusBar.zoomOut}
-            disabled={zoom <= 50} onClick={() => setZoom(nextZoom(zoom, -1, statusZoomLevels))}>−</button>
+            disabled={zoom <= 50} onClick={() => setZoom(nextZoom(zoom, -1, statusZoomLevels))}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
           <StatusChoice label={`${t.statusBar.zoom} · ${zoom}%`} value={String(zoom)}
-            options={statusZoomPresets.map(value => ({ value: String(value), label: `${value}%` }))} onSelect={selectZoom}>
+            options={statusZoomLevels.map(value => ({ value: String(value), label: `${value}%` }))} onSelect={selectZoom}>
             {zoom}%
           </StatusChoice>
           <button type="button" className="lcars-meta-btn" aria-label={t.statusBar.zoomIn}
-            disabled={zoom >= 150} onClick={() => setZoom(nextZoom(zoom, 1, statusZoomLevels))}>+</button>
+            disabled={zoom >= 150} onClick={() => setZoom(nextZoom(zoom, 1, statusZoomLevels))}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
         </div>
         <button ref={fullscreenButton} type="button" className="lcars-meta-btn" hidden
           aria-label={t.statusBar.fullscreen}>⛶</button>

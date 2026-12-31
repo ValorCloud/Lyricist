@@ -644,3 +644,15 @@ html[data-interface-motion='off'] .fluent-animate-panel { animation: none; opaci
     animation: none;
   }
 }
+
+/* Zoom V13 · ValorCloud/brand@f6ba279db8c5 */
+.lcars-status-bar .vibe-status-zoom { display: inline-flex; align-items: center; flex-wrap: nowrap; gap: 0; }
+.lcars-status-bar .vibe-status-zoom > .lcars-meta-btn,
+.lcars-status-bar .vibe-status-zoom .vibe-status-choice > .lcars-meta-btn { box-sizing: border-box; display: inline-flex; flex: none; align-items: center; justify-content: center; padding-inline: 0; margin-inline: 0; width: 22px; min-width: 22px; }
+.lcars-status-bar .vibe-status-zoom > .lcars-meta-btn svg { flex: none; display: block; width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.lcars-status-bar .vibe-status-zoom .vibe-status-choice > .lcars-meta-btn { width: 34px; min-width: 34px; font-family: var(--valor-font-body, Aptos, "Segoe UI", sans-serif); font-size: 13.79px; font-weight: 700; letter-spacing: normal; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (any-pointer: coarse) {
+  .lcars-status-bar .vibe-status-zoom > .lcars-meta-btn,
+  .lcars-status-bar .vibe-status-zoom .vibe-status-choice > .lcars-meta-btn,
+  .lcars-status-bar .vibe-status-zoom [data-choice] { min-width: 44px; min-height: 44px; }
+}
