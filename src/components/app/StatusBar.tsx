@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Info, Moon, Settings, Sun, FileText, Pause, Play, Volume2, VolumeX } from '../ui/icons';
+import { Info, Settings, FileText } from '../ui/icons';
 import { Tooltip } from '../ui/Tooltip';
 import { StorageGauge } from '../ui/StorageGauge';
 import { StatusBarLanguagePicker } from './StatusBarLanguagePicker';
@@ -15,6 +15,27 @@ import type { Translations } from '../../i18n/locales/types';
 import type { EditMode } from '../../types';
 import { mountFullscreen, nextZoom, statusZoomLevels } from '../../vendor/valor-configuration/controls.mjs';
 import { StatusChoice } from './StatusChoice';
+
+// Valor · docs/cartouche-web-pictogrammes.svg (24 × 24). Only for the status bar.
+const statusPaths = {
+  'F01': ['M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5'],
+  'T01-1': ['M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0'],
+  'T01-2': ['M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10Z'],
+  'A02': ['M9 5v14M15 5v14'],
+  'A02-1': ['M8 5l11 7-11 7Z'],
+  'S02': ['m11 5-6 4H2v6h3l6 4Z','M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14'],
+  'S02-1': ['m11 5-6 4H2v6h3l6 4Z','m16 9 6 6m0-6-6 6'],
+} as const;
+
+function StatusIcon({ id }: { id: keyof typeof statusPaths }) {
+  return (
+    <svg data-valor-icon={id} viewBox="0 0 24 24" width="18" height="18" fill="none"
+      stroke="currentColor" strokeWidth={id.startsWith('S02') ? 1.5 : 1.8}
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      {statusPaths[id].map(path => <path key={path} d={path} />)}
+    </svg>
+  );
+}
 
 interface Props {
   hasApiKey: boolean;
@@ -283,12 +304,12 @@ export function StatusBar({
             disabled={zoom >= 150} onClick={() => setZoom(nextZoom(zoom, 1, statusZoomLevels))}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg></button>
         </div>
         <button ref={fullscreenButton} type="button" className="lcars-meta-btn" hidden
-          aria-label={t.statusBar.fullscreen}>⛶</button>
+          aria-label={t.statusBar.fullscreen}><StatusIcon id="F01" /></button>
         {fullscreenError && <span role="status">{t.statusBar.fullscreenUnavailable}</span>}
         <StatusBarLanguagePicker />
         <StatusChoice label={t.statusBar.theme} value={theme} onSelect={selectTheme}
           options={[{ value: 'light', label: t.settings.theme.light }, { value: 'dark', label: t.settings.theme.dark }]}>
-          {theme === 'dark' ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
+          <StatusIcon id={theme === 'dark' ? 'T01-2' : 'T01-1'} />
         </StatusChoice>
         <Tooltip title={t.tooltips.appInfo}>
           <button
@@ -306,11 +327,11 @@ export function StatusBar({
             aria-label={systemReducedMotion ? t.statusBar.reducedMotion : animationsPaused ? t.statusBar.resumeAnimations : t.statusBar.pauseAnimations}
             title={systemReducedMotion ? t.statusBar.reducedMotion : animationsPaused ? t.statusBar.resumeAnimations : t.statusBar.pauseAnimations}
             aria-pressed={animationsPaused || systemReducedMotion} disabled={systemReducedMotion}>
-            {animationsPaused || systemReducedMotion ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+            <StatusIcon id={animationsPaused || systemReducedMotion ? 'A02-1' : 'A02'} />
           </button>
           <button type="button" className="lcars-meta-btn" onClick={() => setAudioFeedback(!audioFeedback)}
             aria-label={t.tooltips.audioFeedback} title={t.tooltips.audioFeedback} aria-pressed={!audioFeedback}>
-            {audioFeedback ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+            <StatusIcon id={audioFeedback ? 'S02' : 'S02-1'} />
           </button>
         </div>
       </div>
